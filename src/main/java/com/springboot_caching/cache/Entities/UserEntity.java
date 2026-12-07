@@ -40,4 +40,32 @@ public class UserEntity {
     @UpdateTimestamp 
     @Column (name = "updated_at")
     private LocalDateTime updatedAt;
+
+    public UserEntity() {
+    }
+
+    public UserEntity(String name, String email, UserStatus status) {
+        this.name = name;
+        this.email = email;
+        this.status = status;
+    }
+
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public String getEmail() {
+        return email;
+    }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }
