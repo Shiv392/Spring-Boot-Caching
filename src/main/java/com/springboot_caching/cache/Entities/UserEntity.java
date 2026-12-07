@@ -68,4 +68,10 @@ public class UserEntity {
     public void setEmail(String email) {
         this.email = email;
     }
+    public UserStatus getStatus() {
+        return status;
+    }
+    public void setStatus(UserStatus status) {
+        this.status = status;
+    }
 }
