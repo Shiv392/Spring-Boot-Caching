@@ -13,5 +13,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(404).
         body(new GlobalApiResponse(ex.getMessage(), false, null));
     }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<GlobalApiResponse> handleGenericException(Exception ex) {
+        return ResponseEntity.status(500).
+        body(new GlobalApiResponse("An unexpected error occurred: " + ex.getMessage(), false, null));
+    }
 }
     
