@@ -41,6 +41,8 @@ public class DistributedCacheService {
 
         this.logger.info("fetch user from db..............................");
 
+
+
         UserEntity user =  this.userRepository.findById(id)
         .orElseThrow(()-> new NoRecordException("No user found with id: " + id));
 
@@ -85,7 +87,7 @@ public class DistributedCacheService {
         this.userRepository.deleteById(id);
 
         String key = "user:"+id;
-        this.redisTemplate.opsForValue().getOperations().delete(key);
+        this.redisTemplate.delete(key);
 
         return true;
     }
