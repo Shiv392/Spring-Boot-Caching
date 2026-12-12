@@ -2,6 +2,7 @@ package com.springboot_caching.cache.Features.DistributedCaching.Streams.Service
 
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -10,11 +11,17 @@ import com.springboot_caching.cache.Features.DistributedCaching.Streams.Classes.
 @Service
 public class NotificationService {
     private final StringRedisTemplate redisTemplate;
+    private final String emailStreamName;
+    private final String slackStreamName;
 
     public NotificationService(
-        StringRedisTemplate _redisTemplate
+        StringRedisTemplate _redisTemplate,
+        @Value("${app.redis-stream-name.email}") String _emailStreamName,
+        @Value("${app.redis-stream-name.slack}") String _slackStreamName
     ){
         this.redisTemplate = _redisTemplate;
+        this.emailStreamName = _emailStreamName;
+        this.slackStreamName = _slackStreamName;
     }
 
 
@@ -26,7 +33,7 @@ public class NotificationService {
             "message-id", String.valueOf(notification.id())
         );
 
-        this.redisTemplate.opsForStream().add("email-notification", event);
+        this.redisTemplate.opsForStream().add(this.emailStreamName, event);
         return true;
     }
 
@@ -39,7 +46,7 @@ public class NotificationService {
             "message-id" , String.valueOf(notification.id())
         );
 
-        this.redisTemplate.opsForStream().add("slack-notification", event);
+        this.redisTemplate.opsForStream().add(this.slackStreamName, event);
         return true;
     }
 }
